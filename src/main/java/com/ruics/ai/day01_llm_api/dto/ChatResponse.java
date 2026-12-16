@@ -1,0 +1,16 @@
+package com.ruics.ai.day01_llm_api.dto;
+
+import java.util.List;
+
+public record ChatResponse(String id, List<Choice> choices, Usage usage, String model) {
+
+    public record Choice(Message message, String finish_reason){
+        public record Message(String role, String content) {}
+    }
+    public record Usage(
+            Integer prompt_tokens,
+            Integer completion_tokens,
+            Integer total_tokens
+    ) {
+    }
+}

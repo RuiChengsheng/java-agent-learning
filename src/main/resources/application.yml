@@ -1,0 +1,9 @@
+server:
+  port: 8081
+
+
+ai:
+  deepseek:
+    base-url: https://api.deepseek.com
+    api-key: ${DEEPSEEK_API_KEY}
+    model: deepseek-flash
