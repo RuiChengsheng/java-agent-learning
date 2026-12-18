@@ -1,8 +1,8 @@
 package com.ruics.ai.day01_llm_api.service;
 
 
-import com.ruics.ai.day01_llm_api.dto.ChatRequest;
-import com.ruics.ai.day01_llm_api.dto.ChatResponse;
+import com.ruics.ai.llm.ChatRequest;
+import com.ruics.ai.llm.ChatResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;

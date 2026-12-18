@@ -1,4 +1,4 @@
-package com.ruics.ai.day01_llm_api.config;
+package com.ruics.ai.llm;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

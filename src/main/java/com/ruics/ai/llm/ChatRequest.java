@@ -1,4 +1,4 @@
-package com.ruics.ai.day01_llm_api.dto;
+package com.ruics.ai.llm;
 
 import java.util.List;
 
