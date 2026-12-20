@@ -32,10 +32,7 @@ public class PromptAgent implements Agent {
         ChatResponse response = chatModel.call(List.of(
                 new ChatRequest.Message("system", systemPrompt),
                 new ChatRequest.Message("user", input)));
-        try {
-            tokenUsageService.record(response);
-        } catch (Exception e) {
-            log.error("Token Usage 保存失败", e);
-        }
+        return response.choices().get(0).message().content();
+
     }
 }

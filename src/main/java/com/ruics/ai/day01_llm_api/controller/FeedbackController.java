@@ -18,7 +18,7 @@ public class FeedbackController {
     }
 
     @PostMapping("/analyze")
-    public FeedbackAnalysisService.FeedbackAnalysisResult analyze(
+    public String analyze(
             @RequestBody FeedbackRequest request) {
 
         return analysisService.analyze(request.content());
