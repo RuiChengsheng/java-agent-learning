@@ -26,7 +26,7 @@ public class DeepSeekService {
                 List.of(
                         new ChatRequest.Message("system", systemPrompt),
                         new ChatRequest.Message("user", userPrompt)
-                ), false);
+                ), 1.0);
 
         return restClient.post().uri("/chat/completions").body(request).retrieve().body(ChatResponse.class);
     }

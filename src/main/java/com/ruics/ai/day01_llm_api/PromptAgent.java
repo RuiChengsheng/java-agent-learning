@@ -4,6 +4,7 @@ import com.ruics.ai.llm.Agent;
 import com.ruics.ai.llm.ChatModel;
 import com.ruics.ai.llm.ChatRequest;
 import com.ruics.ai.llm.ChatResponse;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -17,9 +18,11 @@ import java.util.List;
 public class PromptAgent implements Agent {
 
     private final ChatModel chatModel;
+    private final String model;
 
-    public PromptAgent(ChatModel chatModel){
+    public PromptAgent(ChatModel chatModel,@Value("${ai.deepseek.model}") String model ){
         this.chatModel = chatModel;
+        this.model = model;
     }
     @Override
     public String chat(String input) {
@@ -29,10 +32,22 @@ public class PromptAgent implements Agent {
         任务：请分析客户反馈，判断问题类型、情绪、严重程度、主要诉求和建议处理方案。
         要求：不要编造客户没有提供的信息，请使用简洁、明确的中文回答。
         """;
-        ChatResponse response = chatModel.call(List.of(
-                new ChatRequest.Message("system", systemPrompt),
-                new ChatRequest.Message("user", input)));
-        return response.choices().get(0).message().content();
+        ChatRequest request = new ChatRequest(
+                model,
+                List.of(
+                        new ChatRequest.Message(
+                                "system",
+                                systemPrompt
+                        ),
+                        new ChatRequest.Message(
+                                "user",
+                                input
+                        )
+                ),
+                1.0
+        );
+        ChatResponse response = chatModel.call(request);
+        return response.content();
 
     }
 }

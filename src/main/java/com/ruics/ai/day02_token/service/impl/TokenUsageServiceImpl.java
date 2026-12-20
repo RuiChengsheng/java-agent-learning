@@ -11,32 +11,31 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Service
 @Slf4j
 public class TokenUsageServiceImpl extends ServiceImpl<TokenUsageMapper, TokenUsage> implements TokenUsageService {
 
-    @Resource
-    private TokenCostService tokenCostService;
+//    @Resource
+//    private TokenCostService tokenCostService;
 
     @Override
-    public void saveTokenUsage(ChatResponse response, long durationMs) {
-        ChatResponse.Usage usage = response.usage();
-        if (usage == null) {
-            log.info("TokenUsageServiceImpl.saveTokenUsage: usage is null");
-            return;
-        }
+    public void saveTokenUsage(ChatResponse response) {
         try {
             TokenUsage tokenUsage = TokenUsage.builder()
-                    .requestId(response.id())
-                    .model(response.model())
-                    .inputTokens(usage.prompt_tokens())
-                    .outputTokens(usage.completion_tokens())
-                    .totalTokens(usage.total_tokens())
-                    .estimatedCost(tokenCostService.calculate(usage.prompt_tokens(), usage.completion_tokens()))
+                    .businessRequestId(UUID.randomUUID().toString())
+                    .modelCallId(UUID.randomUUID().toString())
+                    .userId(null)
+                    .agentName(null)
+                    .modelName(response.model())
+                    .provider(response.provider())
+                    .promptTokens(response.usage().promptTokens())
+                    .completionTokens(response.usage().completionTokens())
+                    .totalTokens(response.usage().totalTokens())
+                    .cachedTokens(response.usage().cachedTokens())
+                    .reasoningTokens(response.usage().reasoningTokens())
                     .createdAt(LocalDateTime.now())
-                    .durationMs(durationMs)
-                    .cachedTokens(usage.prompt_tokens_details().cached_tokens())
                     .build();
             this.save(tokenUsage);
         }catch (Exception e){

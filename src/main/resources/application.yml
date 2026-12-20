@@ -5,7 +5,7 @@ server:
 ai:
   deepseek:
     base-url: https://api.deepseek.com
-    api-key: ${DEEPSEEK_API_KEY}
+    api-key: sk-34bafe2efd28430caf30c138726f1ee4
     model: deepseek-flash
 
 spring:

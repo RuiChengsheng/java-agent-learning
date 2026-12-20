@@ -11,8 +11,8 @@ public interface ChatModel {
 
     /**
      * 调用模型，获取结果
-     * @param messages
+     * @param request
      * @return
      */
-    ChatResponse call(List<ChatRequest.Message> messages);
+    ChatResponse call(ChatRequest request);
 }

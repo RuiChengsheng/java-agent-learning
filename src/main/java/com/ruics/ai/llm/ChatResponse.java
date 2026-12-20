@@ -2,22 +2,21 @@ package com.ruics.ai.llm;
 
 import java.util.List;
 
-public record ChatResponse(String id, List<Choice> choices, Usage usage, String model) {
+public record ChatResponse(
+        String content,
+        String model,
+        String provider,
+        String finishReason,
+        Usage usage
+) {
 
-    public record Choice(Message message, String finish_reason){
-        public record Message(String role, String content) {}
-    }
     public record Usage(
-            Integer prompt_tokens,
-            Integer completion_tokens,
-            Integer total_tokens,
-            Integer prompt_cache_hit_tokens,
-            Integer prompt_cache_miss_tokens,
-            PromptTokensDetails prompt_tokens_details,
-            CompletionTokensDetails completion_tokens_details
+            Integer promptTokens,
+            Integer completionTokens,
+            Integer totalTokens,
+            Integer cachedTokens,
+            Integer reasoningTokens
     ) {
 
-        public record PromptTokensDetails(Integer cached_tokens){}
-        public record CompletionTokensDetails(Integer reasoning_tokens){}
     }
 }

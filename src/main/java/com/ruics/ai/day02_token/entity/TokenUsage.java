@@ -8,7 +8,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @TableName("ai_token_usage")
@@ -21,29 +20,38 @@ public class TokenUsage {
     @TableId("id")
     private Long id;
 
-    @TableField("request_id")
-    private String requestId;
+    @TableField("business_request_id")
+    private String businessRequestId;
 
-    @TableField("model")
-    private String model;
+    @TableField("model_call_id")
+    private String modelCallId;
 
-    @TableField("input_tokens")
-    private Integer inputTokens;
+    @TableField("user_id")
+    private Long userId;
 
-    @TableField("output_tokens")
-    private Integer outputTokens;
+    @TableField("provider")
+    private String provider;
+
+    @TableField("agent_name")
+    private String agentName;
+
+    @TableField("model_name")
+    private String modelName;
+
+    @TableField("prompt_tokens")
+    private Integer promptTokens;
+
+    @TableField("completion_tokens")
+    private Integer completionTokens;
 
     @TableField("total_tokens")
     private Integer totalTokens;
 
+    @TableField("reasoning_tokens")
+    private Integer reasoningTokens;
+
     @TableField("cached_tokens")
     private Integer cachedTokens;
-
-    @TableField("duration_ms")
-    private Long durationMs;
-
-    @TableField("estimated_cost")
-    private BigDecimal estimatedCost;
 
     @TableField("created_at")
     private LocalDateTime createdAt;

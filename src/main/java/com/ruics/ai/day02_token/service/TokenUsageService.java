@@ -7,5 +7,5 @@ import com.ruics.ai.day02_token.entity.TokenUsage;
 
 public interface TokenUsageService extends IService<TokenUsage> {
 
-    void saveTokenUsage(ChatResponse response, long durationMs);
+    void saveTokenUsage(ChatResponse response);
 }
