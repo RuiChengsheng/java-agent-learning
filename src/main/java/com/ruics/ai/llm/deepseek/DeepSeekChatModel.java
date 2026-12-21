@@ -1,24 +1,15 @@
 package com.ruics.ai.llm.deepseek;
 
-import com.ruics.ai.day02_token.service.TokenUsageService;
 import com.ruics.ai.llm.ChatModel;
 import com.ruics.ai.llm.ChatRequest;
 import com.ruics.ai.llm.ChatResponse;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
-
-import java.util.List;
-import java.util.Map;
 
 /**
  * @description:
  * @author：Rui
  * @date: 2026/12/18
  */
-@Component
-@Slf4j
 public class DeepSeekChatModel implements ChatModel {
 
     private final RestClient restClient;
