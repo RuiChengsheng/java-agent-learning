@@ -4,9 +4,7 @@ import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.ruics.ai.llm.ChatResponse;
 import com.ruics.ai.day02_token.entity.TokenUsage;
 import com.ruics.ai.day02_token.mapper.TokenUsageMapper;
-import com.ruics.ai.day02_token.service.TokenCostService;
 import com.ruics.ai.day02_token.service.TokenUsageService;
-import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -24,7 +22,7 @@ public class TokenUsageServiceImpl extends ServiceImpl<TokenUsageMapper, TokenUs
     public void saveTokenUsage(ChatResponse response) {
         try {
             TokenUsage tokenUsage = TokenUsage.builder()
-                    .businessRequestId(UUID.randomUUID().toString())
+                    .businessRequestId(response.requestId())
                     .modelCallId(UUID.randomUUID().toString())
                     .userId(null)
                     .agentName(null)
