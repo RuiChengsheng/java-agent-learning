@@ -39,7 +39,7 @@ public class TokenUsageServiceImpl extends ServiceImpl<TokenUsageMapper, TokenUs
                     .build();
             this.save(tokenUsage);
         }catch (Exception e){
-            log.info("TokenUsageServiceImpl.saveTokenUsage: exception"+e.getMessage());
+            log.error("Token Usage 保存失败", e);
         }
     }
 }

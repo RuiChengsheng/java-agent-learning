@@ -35,12 +35,6 @@ public class ChatModelConfig {
         ChatModel deepSeek = new DeepSeekChatModel(
                 deepSeekRestClient
         );
-        return new UsageRecordingChatModel(new MetricsInnerChatModel(deepSeek), tokenUsageService);
-
-//        UsageRecordingChatModel usageRecordingChatModel = new UsageRecordingChatModel(
-//                deepSeek,
-//                tokenUsageService
-//        );
-//        return new MetricsOutChatModel(usageRecordingChatModel);
+        return new UsageRecordingChatModel(new MetricsChatModel(deepSeek), tokenUsageService);
     }
 }

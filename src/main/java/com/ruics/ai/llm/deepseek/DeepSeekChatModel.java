@@ -51,7 +51,8 @@ public class DeepSeekChatModel implements ChatModel {
                 deepSeekResponse.model(),
                 "deepseek",
                 deepSeekResponse.choices().get(0).finish_reason(),
-                usage
+                usage,
+                request.requestId()
         );
     }
 }

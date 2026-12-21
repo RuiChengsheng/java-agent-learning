@@ -7,7 +7,8 @@ public record ChatResponse(
         String model,
         String provider,
         String finishReason,
-        Usage usage
+        Usage usage,
+        String requestId
 ) {
 
     public record Usage(

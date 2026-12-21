@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class DeepSeekService {
@@ -26,7 +27,7 @@ public class DeepSeekService {
                 List.of(
                         new ChatRequest.Message("system", systemPrompt),
                         new ChatRequest.Message("user", userPrompt)
-                ), 1.0);
+                ), 1.0, UUID.randomUUID().toString());
 
         return restClient.post().uri("/chat/completions").body(request).retrieve().body(ChatResponse.class);
     }

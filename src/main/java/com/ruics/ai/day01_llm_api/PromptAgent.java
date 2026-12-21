@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * @description:
@@ -44,7 +45,8 @@ public class PromptAgent implements Agent {
                                 input
                         )
                 ),
-                1.0
+                1.0,
+                UUID.randomUUID().toString()
         );
         ChatResponse response = chatModel.call(request);
         return response.content();
