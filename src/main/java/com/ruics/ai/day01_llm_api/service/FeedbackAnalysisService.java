@@ -19,7 +19,7 @@ public class FeedbackAnalysisService {
 
     public String analyze(String feedback){
 
-        return promptAgent.chat("请分析以下客户反馈：\n" + feedback);
+        return promptAgent.chat(feedback);
     }
 
     public record FeedbackAnalysisResult(

@@ -4,12 +4,7 @@ import java.util.List;
 
 public record ChatRequest(
         String model,
-        List<Message> messages,
+        List<ChatMessage> messages,
         Double temperature,
         String requestId) {
-    public record Message(
-            String role,
-            String content
-    ) {
-    }
 }

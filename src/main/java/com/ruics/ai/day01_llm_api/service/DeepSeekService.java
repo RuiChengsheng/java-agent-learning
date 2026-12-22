@@ -1,6 +1,7 @@
 package com.ruics.ai.day01_llm_api.service;
 
 
+import com.ruics.ai.llm.ChatMessage;
 import com.ruics.ai.llm.ChatRequest;
 import com.ruics.ai.llm.ChatResponse;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,8 +26,8 @@ public class DeepSeekService {
     public ChatResponse chat(String systemPrompt, String userPrompt){
         ChatRequest request = new ChatRequest(model,
                 List.of(
-                        new ChatRequest.Message("system", systemPrompt),
-                        new ChatRequest.Message("user", userPrompt)
+                        ChatMessage.system(systemPrompt),
+                        ChatMessage.user(userPrompt)
                 ), 1.0, UUID.randomUUID().toString());
 
         return restClient.post().uri("/chat/completions").body(request).retrieve().body(ChatResponse.class);
