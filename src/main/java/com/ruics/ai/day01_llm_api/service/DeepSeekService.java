@@ -28,7 +28,11 @@ public class DeepSeekService {
                 List.of(
                         ChatMessage.system(systemPrompt),
                         ChatMessage.user(userPrompt)
-                ), 1.0, UUID.randomUUID().toString());
+                ),
+                1.0,
+                UUID.randomUUID().toString(),
+                2048,
+                new ChatRequest.ResponseFormat("json_object"));
 
         return restClient.post().uri("/chat/completions").body(request).retrieve().body(ChatResponse.class);
     }

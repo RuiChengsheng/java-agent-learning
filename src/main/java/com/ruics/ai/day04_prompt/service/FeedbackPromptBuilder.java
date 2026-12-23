@@ -16,7 +16,7 @@ public class FeedbackPromptBuilder {
     }
 
     public List<ChatMessage> build(String productName, String feedback) {
-        String systemPrompt = promptService.loadPrompt("feedback/system-v1.txt");
+        String systemPrompt = promptService.loadPrompt("feedback/system-json-v1.txt");
         String template =
                 promptService.loadPrompt(
                         "feedback/user-template-v1.txt"

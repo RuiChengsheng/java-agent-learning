@@ -1,6 +1,7 @@
 package com.ruics.ai.day01_llm_api.controller;
 
 import com.ruics.ai.day01_llm_api.service.FeedbackAnalysisService;
+import com.ruics.ai.day05_response.dto.FeedbackAnalysisResult;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,7 +19,7 @@ public class FeedbackController {
     }
 
     @PostMapping("/analyze")
-    public String analyze(
+    public FeedbackAnalysisResult analyze(
             @RequestBody FeedbackRequest request) {
 
         return analysisService.analyze(request.content());
