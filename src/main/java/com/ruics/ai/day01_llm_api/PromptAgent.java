@@ -34,17 +34,19 @@ public class PromptAgent implements Agent {
     @Override
     public String chat(String input) {
 
+        return chat(input, UUID.randomUUID().toString());
 
+    }
+
+    @Override
+    public String chat(String input, String businessRequestId) {
         ChatRequest request = new ChatRequest(
                 model,
                 feedbackPromptBuilder.build("智能保温杯", input),
                 1.0,
-                UUID.randomUUID().toString(),
-                2048,
-                new ChatRequest.ResponseFormat("json_object")
+                businessRequestId
         );
         ChatResponse response = chatModel.call(request);
         return response.content();
-
     }
 }

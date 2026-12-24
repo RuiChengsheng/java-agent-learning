@@ -24,9 +24,19 @@ public class DeepSeekChatModel implements ChatModel {
 
     @Override
     public ChatResponse call(ChatRequest request) {
-        DeepSeekChatResponse deepSeekResponse = retryExecutor.execute(()-> restClient.post()
+
+
+        DeepSeekChatRequest deepSeekChatRequest = new DeepSeekChatRequest(
+                request.model(),
+                request.messages(),
+                request.temperature(),
+                2048,
+                new DeepSeekChatRequest.ResponseFormat("json_object")
+        );
+        DeepSeekChatResponse deepSeekResponse = retryExecutor.execute(
+                ()-> restClient.post()
                 .uri("/chat/completions")
-                .body(request).retrieve()
+                .body(deepSeekChatRequest).retrieve()
                 .body(DeepSeekChatResponse.class));
 
 

@@ -8,4 +8,5 @@ package com.ruics.ai.llm;
 public interface Agent {
 
     String chat(String input);
+    String chat(String input, String businessRequestId);
 }
