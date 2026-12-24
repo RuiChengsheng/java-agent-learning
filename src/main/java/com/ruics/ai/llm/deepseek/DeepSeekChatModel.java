@@ -1,5 +1,6 @@
 package com.ruics.ai.llm.deepseek;
 
+import com.ruics.ai.day06_retry.ModelRetryExecutor;
 import com.ruics.ai.llm.ChatModel;
 import com.ruics.ai.llm.ChatRequest;
 import com.ruics.ai.llm.ChatResponse;
@@ -14,19 +15,20 @@ public class DeepSeekChatModel implements ChatModel {
 
     private final RestClient restClient;
 
-    public DeepSeekChatModel(RestClient deepseekRestClient) {
+    private final ModelRetryExecutor retryExecutor;
+
+    public DeepSeekChatModel(RestClient deepseekRestClient, ModelRetryExecutor retryExecutor) {
         this.restClient = deepseekRestClient;
+        this.retryExecutor = retryExecutor;
     }
 
     @Override
     public ChatResponse call(ChatRequest request) {
-        DeepSeekChatResponse deepSeekResponse = restClient.post()
+        DeepSeekChatResponse deepSeekResponse = retryExecutor.execute(()-> restClient.post()
                 .uri("/chat/completions")
                 .body(request).retrieve()
-                .body(DeepSeekChatResponse.class);
-        if (deepSeekResponse == null || deepSeekResponse.choices() == null || deepSeekResponse.choices().isEmpty()) {
-            throw new IllegalStateException("deepseek 没有响应");
-        }
+                .body(DeepSeekChatResponse.class));
+
 
         ChatResponse.Usage usage = null;
         if (deepSeekResponse.usage() != null) {
